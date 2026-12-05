@@ -22,8 +22,7 @@ public final class CloneArtScenario {
      */
     private static final @NotNull List<@NotNull String> ART_SETS = List.of("unity-chan", "myriarch");
     /**
-     * The crossover's graphics class in the jar, whose {@code createFiles} creates the art file reader; the tests compile against the SC:R mod's
-     * API only.
+     * The crossover's graphics class in the jar, whose {@code createFiles} creates the art file reader.
      */
     private static final @NotNull String UNIT_GRAPHICS_CLASS = "org.fogofwarlabs.sc4j.scrcrossover.ScrCrossoverUnitGraphics";
     private static final int DIRECTIONS = 17;

@@ -51,7 +51,7 @@ final class ScrCrossoverInstallTest {
     private static final @NotNull String NAME_LANGUAGE = "en";
     private static final @NotNull List<@NotNull String> INSTALLATION_FILES = List.of(".build.info", "x86_64/StarCraft.exe");
     /**
-     * A headless task that no mod registers, so that a run never opens a client.
+     * A headless task that no mod registers.
      */
     private static final @NotNull String MISSING_TASK = "missing-task";
 
@@ -98,17 +98,18 @@ final class ScrCrossoverInstallTest {
         Assertions.assertEquals(ScrMod.GAME_FOLDER_SETTING, problems.getFirst().getSubject());
     }
 
-    private static void assertReady(@NotNull ModManifest manifest, @NotNull Map<@NotNull String, @NotNull Object> values,
-                                    @NotNull Path folder) {
+    private static void assertReady(@NotNull ModManifest manifest, @NotNull Map<@NotNull String, @NotNull Object> values, @NotNull Path folder) {
         ValidationResult result = manifest.getSettings().validate(values);
 
         Assertions.assertTrue(result.isValid(), result::describe);
         Assertions.assertEquals(folder.toString(), values.get(ScrMod.GAME_FOLDER_SETTING), manifest::getId);
     }
 
-    // The test installation's empty build info makes the mod refuse the run in load, after settings, storage and log are set up.
-    private static void assertRuntimeUses(@NotNull InstallLayout install, @NotNull String modId, @NotNull Path jar,
-                                          @NotNull Path folder) throws IOException {
+    /**
+     * Runs the runtime with a mod jar of the install and checks the mod's settings files, storage folder and game folder in its log. The test
+     * installation's empty build info makes the mod refuse the run in load, after settings, storage and log are set up.
+     */
+    private static void assertRuntimeUses(@NotNull InstallLayout install, @NotNull String modId, @NotNull Path jar, @NotNull Path folder) throws IOException {
         RuntimeExitCode exitCode = RuntimeSession.run(new String[]{"--install", install.getRoot().toString(), "--mod", jar.toString(),
                                                                    "--task", MISSING_TASK});
         ModFiles files = install.getModFiles(modId);
@@ -162,6 +163,7 @@ final class ScrCrossoverInstallTest {
         Map<String, Object> crossoverValues = new HashMap<>(crossoverStore.read());
 
         Assertions.assertEquals(moved.toString(), crossoverValues.get(ScrMod.GAME_FOLDER_SETTING));
+
         crossoverValues.put(LOCALE_KEY, KOREAN_LOCALE);
         crossoverStore.write(crossoverValues);
 

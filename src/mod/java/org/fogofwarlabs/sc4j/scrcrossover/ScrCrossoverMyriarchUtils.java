@@ -233,7 +233,8 @@ public final class ScrCrossoverMyriarchUtils {
     public static int registerUnit(@NotNull GameData gameData, @NotNull ScrModFiles files) throws IOException {
         DatTable units = gameData.getUnits();
         int weapon = registerWeapon(gameData);
-        int fire = ScrCrossoverUnitGraphics.registerOverlay(gameData, files, FIRE_ART_SET, FIRE_ID,
+        int fire = ScrCrossoverUnitGraphics.registerOverlay(gameData, files, FIRE_ART_SET,
+                                                            FIRE_ID,
                                                             ScrCrossoverUnitGraphics.findAttackOverlayImage(gameData, FLAME_TYPE));
         List<IscriptInstruction> breath = new ArrayList<>();
 
@@ -245,9 +246,13 @@ public final class ScrCrossoverMyriarchUtils {
         }
 
         ScrCrossoverUnitGraphics.Attack attack = ScrCrossoverUnitGraphics.Attack.of(breath);
-        ScrCrossoverUnitGraphics graphics = ScrCrossoverUnitGraphics.register(gameData, files, ART_SET, ID, BASE_TYPE, MOVEMENT_TYPE, CIRCLE_TYPE,
-                                                                              attack, attack, BASE_TYPE, FLINGY_WALK,
-                                                                              ScrCrossoverUnitGraphics.BASE_TOP_SPEED, IDLE_CLIP_CHANCES);
+        ScrCrossoverUnitGraphics graphics = ScrCrossoverUnitGraphics.register(gameData, files, ART_SET,
+                                                                              ID,
+                                                                              BASE_TYPE, MOVEMENT_TYPE, CIRCLE_TYPE,
+                                                                              attack, attack,
+                                                                              BASE_TYPE,
+                                                                              FLINGY_WALK, ScrCrossoverUnitGraphics.BASE_TOP_SPEED,
+                                                                              IDLE_CLIP_CHANCES);
         ScrAddedUnitType.TrainButton.Text text = new ScrAddedUnitType.TrainButton.Text(MORPH_BUTTON_TEXT, MORPH_BUTTON_DISABLED_TEXT);
         ScrAddedUnitType.TrainButton.Text koreanText = new ScrAddedUnitType.TrainButton.Text(KOREAN_MORPH_BUTTON_TEXT,
                                                                                              KOREAN_MORPH_BUTTON_DISABLED_TEXT);

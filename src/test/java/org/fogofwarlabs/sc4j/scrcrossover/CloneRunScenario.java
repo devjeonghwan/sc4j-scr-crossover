@@ -47,6 +47,16 @@ final class CloneRunScenario implements AutoCloseable {
             super("scr-crossover-clone", urls, parent);
         }
 
+        /**
+         * Loads the class with the specified binary name.
+         *
+         * @param name    the binary name of the class
+         * @param resolve if {@code true} then resolve the class
+         * @return the resulting {@code Class} object
+         * @throws ClassNotFoundException if the class could not be found
+         * @implSpec A class of a shared package ({@link #isShared}) is loaded by the parent only; any other class is looked up in the class
+         *         loader's URLs first and then in the parent.
+         */
         @Override
         protected @NotNull Class<?> loadClass(@NotNull String name, boolean resolve) throws ClassNotFoundException {
             synchronized (this.getClassLoadingLock(name)) {

@@ -167,8 +167,7 @@ public final class ScrCrossoverUnitGraphics {
      * @param set          the art set
      * @param id           the unit's content id, also the id of its image, sprite and flingy entries; its shadow image's id adds {@value #SHADOW_SUFFIX}
      * @param baseType     the native unit type whose image, script, sprite and shadow image the entries start from
-     * @param flingyType   the native unit type whose flingy entry (speed, acceleration, turning, movement control) the unit's starts from:
-     *                     one moved by its flingy entry for a walk of walk step {@code 0}, one moved by its script otherwise
+     * @param flingyType   the native unit type whose flingy entry (speed, acceleration, turning, movement control) the unit's starts from: one moved by its flingy entry for a walk of walk step {@code 0}, one moved by its script otherwise
      * @param circleType   the native unit type whose selection circle and health bar width the unit's sprite takes
      * @param groundAttack the instructions the ground attack plays at its action frame
      * @param airAttack    the instructions the air attack plays at its action frame
@@ -178,13 +177,15 @@ public final class ScrCrossoverUnitGraphics {
      * @param idleChances  the chances of the idle portrait clips, in percent
      * @return the registered graphics
      * @throws IOException              if the crossover's graphics or the installed scripts cannot be read
-     * @throws IllegalArgumentException if the flingy entry of the flingy type is not moved the way the walk is, or a top speed is given for a walk
-     *                                  that the script moves
+     * @throws IllegalArgumentException if the flingy entry of the flingy type is not moved the way the walk is, or a top speed is given for a walk that the script moves
      */
     public static @NotNull ScrCrossoverUnitGraphics register(@NotNull GameData gameData, @NotNull ScrModFiles files, @NotNull ScrCrossoverArtSet set,
-                                                             @NotNull ContentId id, @NotNull UnitType baseType, @NotNull UnitType flingyType,
-                                                             @NotNull UnitType circleType, @NotNull Attack groundAttack, @NotNull Attack airAttack,
-                                                             @NotNull UnitType voiceType, int walkStep, int topSpeed, int @NotNull [] idleChances) throws IOException {
+                                                             @NotNull ContentId id,
+                                                             @NotNull UnitType baseType, @NotNull UnitType flingyType, @NotNull UnitType circleType,
+                                                             @NotNull Attack groundAttack, @NotNull Attack airAttack,
+                                                             @NotNull UnitType voiceType,
+                                                             int walkStep, int topSpeed,
+                                                             int @NotNull [] idleChances) throws IOException {
         List<ScrCrossoverAnimation> animations = ScrCrossoverAnimation.readAll(files.readFile(set.getAnimations()));
         int baseUnit = ScrUnits.getNativeId(baseType);
         int circleSprite = gameData.getFlingyTypes().getSprite(gameData.getUnitTypes().getFlingyType(ScrUnits.getNativeId(circleType)));
@@ -277,7 +278,8 @@ public final class ScrCrossoverUnitGraphics {
      * @return the image id of the overlay
      * @throws IOException if the crossover's graphics or the installed scripts cannot be read
      */
-    public static int registerOverlay(@NotNull GameData gameData, @NotNull ScrModFiles files, @NotNull ScrCrossoverArtSet set, @NotNull ContentId id,
+    public static int registerOverlay(@NotNull GameData gameData, @NotNull ScrModFiles files, @NotNull ScrCrossoverArtSet set,
+                                      @NotNull ContentId id,
                                       int baseImage) throws IOException {
         List<ScrCrossoverAnimation> animations = ScrCrossoverAnimation.readAll(files.readFile(set.getAnimations()));
 
@@ -536,12 +538,14 @@ public final class ScrCrossoverUnitGraphics {
 
 
     private final int flingy;
+
     private final int portrait;
     private final int commandIcon;
     private final int wireframe;
 
     private ScrCrossoverUnitGraphics(int flingy, int portrait, int commandIcon, int wireframe) {
-        this.flingy      = flingy;
+        this.flingy = flingy;
+
         this.portrait    = portrait;
         this.commandIcon = commandIcon;
         this.wireframe   = wireframe;

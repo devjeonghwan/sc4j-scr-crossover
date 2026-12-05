@@ -46,6 +46,7 @@ final class ScrCrossoverModTest {
         Path installed = install.getModsDirectory().resolve(modId + ".jar");
 
         Assertions.assertEquals(modId, ModManifestReader.read(jar).getManifest().getId());
+
         Files.copy(jar, installed);
 
         RuntimeExitCode exitCode = RuntimeSession.run(new String[]{"--install", install.getRoot().toString(), "--mod", installed.toString(),

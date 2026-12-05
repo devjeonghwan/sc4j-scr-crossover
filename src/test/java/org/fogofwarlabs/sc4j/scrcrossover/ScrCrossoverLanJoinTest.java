@@ -106,6 +106,7 @@ final class ScrCrossoverLanJoinTest {
         private final @NotNull UdpDatagramEndpoint endpoint;
         private final @NotNull Object socket;
         private final @NotNull Object session;
+
         private @Nullable Object lobby;
 
         private ModLanPeer(@NotNull String modId, @NotNull Path jar) throws ReflectiveOperationException, IOException {
@@ -118,7 +119,8 @@ final class ScrCrossoverLanJoinTest {
             this.socket   = ModJarScenario.require(this.mod.callStatic(GAME_PROXY_SOCKET, "open",
                                                                        this.endpoint, this.endpoint.getLocalAddress().getPort()));
             this.session  = this.mod.construct(PROVIDER_SESSION, this.socket, this.clock);
-            this.lobby    = null;
+
+            this.lobby = null;
         }
 
         private int getRefusal() throws ReflectiveOperationException {

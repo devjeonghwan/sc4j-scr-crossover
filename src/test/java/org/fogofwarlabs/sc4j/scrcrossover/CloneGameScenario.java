@@ -47,7 +47,7 @@ import java.util.*;
  */
 public final class CloneGameScenario {
     /**
-     * The values of the mod class {@code ScrCrossoverUnitUtils}, which the test class path does not hold.
+     * The values of the mod class {@code ScrCrossoverUnitUtils}.
      */
     private static final @NotNull String NAME = "Unity-chan";
     /**

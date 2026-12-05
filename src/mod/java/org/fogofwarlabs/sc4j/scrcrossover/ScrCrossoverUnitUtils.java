@@ -109,9 +109,13 @@ public final class ScrCrossoverUnitUtils {
         int sizeType = ScrUnits.getNativeId(SIZE_TYPE);
         ScrCrossoverUnitGraphics.Attack groundAttack = ScrCrossoverUnitGraphics.Attack.ofWeaponType(gameData, WEAPON_TYPE, false);
         ScrCrossoverUnitGraphics.Attack airAttack = ScrCrossoverUnitGraphics.Attack.ofWeaponType(gameData, WEAPON_TYPE, true);
-        ScrCrossoverUnitGraphics graphics = ScrCrossoverUnitGraphics.register(gameData, files, ART_SET, ID, ScrUnits.TERRAN_MARINE,
-                                                                              ScrUnits.TERRAN_MARINE, SIZE_TYPE, groundAttack, airAttack, VOICE_TYPE,
-                                                                              WALK_STEP, ScrCrossoverUnitGraphics.BASE_TOP_SPEED, IDLE_CLIP_CHANCES);
+        ScrCrossoverUnitGraphics graphics = ScrCrossoverUnitGraphics.register(gameData, files, ART_SET,
+                                                                              ID,
+                                                                              ScrUnits.TERRAN_MARINE, ScrUnits.TERRAN_MARINE, SIZE_TYPE,
+                                                                              groundAttack, airAttack,
+                                                                              VOICE_TYPE,
+                                                                              WALK_STEP, ScrCrossoverUnitGraphics.BASE_TOP_SPEED,
+                                                                              IDLE_CLIP_CHANCES);
         ScrAddedUnitType.Builder unit = new ScrAddedUnitType.Builder(new UnitType(ID), NAME, ScrUnits.TERRAN_MARINE, units)
                 .setRequirementType(ScrUnits.TERRAN_MARINE)
                 .setWireframe(graphics.getWireframe())
