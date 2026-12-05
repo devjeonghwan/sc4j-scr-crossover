@@ -2,6 +2,7 @@ package org.fogofwarlabs.sc4j.scrcrossover;
 
 import org.fogofwarlabs.sc4j.base.json.JsonReader;
 import org.fogofwarlabs.sc4j.scr.data.format.image.GrpFile;
+import org.fogofwarlabs.sc4j.scr.data.format.terrain.TerrainTileset;
 import org.fogofwarlabs.sc4j.scr.data.resource.ScrModFiles;
 import org.fogofwarlabs.sc4j.scr.game.state.GameData;
 import org.jetbrains.annotations.NotNull;
@@ -26,6 +27,11 @@ public final class CloneArtScenario {
      */
     private static final @NotNull String ART_FILES_CLASS = "org.fogofwarlabs.sc4j.scrcrossover.ScrCrossoverArtFiles";
     private static final int TILESET_COUNT = 8;
+    /**
+     * The installed folder and the file extension of a tileset palette, {@code tileset/<name>.wpe}.
+     */
+    private static final @NotNull String TILESET_PALETTE_FOLDER = "tileset/";
+    private static final @NotNull String TILESET_PALETTE_EXTENSION = ".wpe";
     private static final int DIRECTIONS = 17;
     private static final int MAXIMUM_GRP_SIZE = 255;
     private static final int FIRST_TEAM_INDEX = 8;
@@ -46,7 +52,7 @@ public final class CloneArtScenario {
             List<byte[]> palettes = new ArrayList<>();
 
             for (int tileset = 0; tileset < TILESET_COUNT; tileset++) {
-                palettes.add(gameData.loadTerrainPalette(tileset));
+                palettes.add(gameData.readInstalledFile(TILESET_PALETTE_FOLDER + TerrainTileset.getTilesetName(tileset) + TILESET_PALETTE_EXTENSION));
             }
 
             ScrModFiles files = createArtFiles(palettes);

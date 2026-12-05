@@ -14,6 +14,11 @@ import java.io.IOException;
  */
 public final class ScrCrossoverContentExtension implements ScrContentExtension {
     /**
+     * The namespace of the content ids of the crossover's added entries, the crossover's mod id.
+     */
+    public static final @NotNull String NAMESPACE = "scr-crossover";
+
+    /**
      * Creates a {@link ScrCrossoverContentExtension} instance.
      */
     public ScrCrossoverContentExtension() {
