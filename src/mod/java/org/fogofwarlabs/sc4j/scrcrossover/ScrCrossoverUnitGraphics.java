@@ -5,6 +5,7 @@ import org.fogofwarlabs.sc4j.engine.content.type.ContentId;
 import org.fogofwarlabs.sc4j.engine.content.type.MotionProfile;
 import org.fogofwarlabs.sc4j.engine.content.type.UnitType;
 import org.fogofwarlabs.sc4j.engine.content.type.VisualType;
+import org.fogofwarlabs.sc4j.engine.resource.graphics.Palette;
 import org.fogofwarlabs.sc4j.scr.content.*;
 import org.fogofwarlabs.sc4j.scr.data.format.casc.AssetResolver;
 import org.fogofwarlabs.sc4j.scr.data.format.dat.FlingyDat;
@@ -16,6 +17,7 @@ import org.fogofwarlabs.sc4j.scr.data.format.iscript.IscriptInstruction;
 import org.fogofwarlabs.sc4j.scr.data.format.iscript.IscriptOpcodes;
 import org.fogofwarlabs.sc4j.scr.data.format.terrain.TerrainTileset;
 import org.fogofwarlabs.sc4j.scr.data.resource.*;
+import org.fogofwarlabs.sc4j.scr.data.resource.importer.TilesetGraphicsUtils;
 import org.fogofwarlabs.sc4j.scr.data.type.ScrFlingyTypeView;
 import org.fogofwarlabs.sc4j.scr.data.type.ScrImageTypeView;
 import org.fogofwarlabs.sc4j.scr.data.type.constant.UnitTypeFlags;
@@ -54,16 +56,6 @@ public final class ScrCrossoverUnitGraphics {
      * The top speed that keeps the one of the base flingy entry.
      */
     public static final int BASE_TOP_SPEED = 0;
-
-    /**
-     * The classic tilesets, whose palettes the SD frames are quantized to.
-     */
-    private static final int TILESET_COUNT = 8;
-    /**
-     * The installed folder and the file extension of a tileset palette, {@code tileset/<name>.wpe}.
-     */
-    private static final @NotNull String TILESET_PALETTE_FOLDER = "tileset/";
-    private static final @NotNull String TILESET_PALETTE_EXTENSION = ".wpe";
 
     private static final int ANIMATION_INIT = 0;
     private static final int ANIMATION_DEATH = 1;
@@ -158,10 +150,10 @@ public final class ScrCrossoverUnitGraphics {
      * @throws IOException if the palettes cannot be read
      */
     public static @NotNull ScrModFiles createFiles(@NotNull GameData gameData) throws IOException {
-        List<byte[]> palettes = new ArrayList<>();
+        List<Palette> palettes = new ArrayList<>();
 
-        for (int tileset = 0; tileset < TILESET_COUNT; tileset++) {
-            palettes.add(gameData.readInstalledFile(TILESET_PALETTE_FOLDER + TerrainTileset.getTilesetName(tileset) + TILESET_PALETTE_EXTENSION));
+        for (int tileset = 0; tileset < TerrainTileset.TILESET_COUNT; tileset++) {
+            palettes.add(TilesetGraphicsUtils.createPalette(gameData.readInstalledFile(ScrResourceKeys.getTilesetPalettePath(tileset))));
         }
 
         return new ScrCrossoverArtFiles(ScrModFiles.of(ScrCrossoverUnitGraphics.class.getClassLoader()), palettes);
