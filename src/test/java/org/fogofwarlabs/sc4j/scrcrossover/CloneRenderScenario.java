@@ -42,7 +42,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.lwjgl.opengl.GL33C.*;
+import static org.lwjgl.opengl.GL33C.GL_NO_ERROR;
+import static org.lwjgl.opengl.GL33C.glGetError;
 
 /**
  * Draws sample sheets of an added unit of SC:R Crossover inside the clone ({@link CloneRunScenario}) in a hidden window: every animation

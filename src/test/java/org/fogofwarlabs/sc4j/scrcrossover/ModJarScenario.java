@@ -29,7 +29,7 @@ final class ModJarScenario implements AutoCloseable {
      * The package prefixes of the platform, which only the test's class loader provides.
      */
     private static final @NotNull List<@NotNull String> PLATFORM_PACKAGES = List.of("java.", "javax.", "jdk.", "sun.", "com.sun.",
-                                                                                     "org.jetbrains.annotations.");
+                                                                                    "org.jetbrains.annotations.");
     /**
      * The package prefix of SC4J: its packages other than the mods' own are the engine's, which only the test's class loader provides.
      */
