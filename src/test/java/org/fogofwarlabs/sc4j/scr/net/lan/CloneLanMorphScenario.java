@@ -15,6 +15,8 @@ import org.fogofwarlabs.sc4j.scr.game.session.setup.MeleeGameSetup;
 import org.fogofwarlabs.sc4j.scr.game.state.GameData;
 import org.fogofwarlabs.sc4j.scr.game.unit.Unit;
 import org.fogofwarlabs.sc4j.scr.game.unit.UnitStatusFlags;
+import org.fogofwarlabs.sc4j.scr.net.room.RoomGameOptions;
+import org.fogofwarlabs.sc4j.scr.net.room.ScrGameRoom;
 import org.fogofwarlabs.sc4j.scrcrossover.CloneMorphScenario;
 import org.fogofwarlabs.sc4j.scrcrossover.CloneZergPlayer;
 import org.jetbrains.annotations.NotNull;
@@ -41,7 +43,6 @@ public final class CloneLanMorphScenario {
     private static final int VIEWPORT_HEIGHT = 480;
     private static final int INSTRUCTION_LIMIT = 100_000;
     private static final int ITERATION_LIMIT = 400_000;
-    private static final int STATE_GAME = 9;
     private static final @NotNull String MAPS_FOLDER = "Maps";
     private static final int MAP_TRANSFER_LIMIT_MILLISECONDS = 20_000;
     private static final int LOBBY_SETTLE_MILLISECONDS = 1000;
@@ -72,7 +73,7 @@ public final class CloneLanMorphScenario {
         byte[] mapFile = Files.readAllBytes(mapPath);
         byte[] mapData = CloneMorphScenario.readMap(installation);
         ChkFile scenario = ChkFile.parseTolerant(mapData);
-        LanGameOptions options = LanGameOptions.MELEE;
+        RoomGameOptions options = RoomGameOptions.MELEE;
         InMemoryLanScenario network = new InMemoryLanScenario(PLAYERS);
         LanLobby.Setup setup = LanLobby.Setup.create(scenario, options, "host", CloneMorphScenario.MAP_NAME, mapFile.length,
                                                      LanMapTransfer.calculateChecksum(mapFile, mapFile.length));
@@ -107,7 +108,7 @@ public final class CloneLanMorphScenario {
             for (LanLobby lobby : lan.lobbies) {
                 Assertions.assertNotNull(lobby);
 
-                if (lobby.getState() != STATE_GAME) {
+                if (lobby.getState() != ScrGameRoom.State.GAME) {
                     return false;
                 }
             }
