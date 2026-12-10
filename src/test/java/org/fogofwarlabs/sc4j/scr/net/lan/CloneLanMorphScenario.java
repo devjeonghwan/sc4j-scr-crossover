@@ -153,7 +153,7 @@ public final class CloneLanMorphScenario {
 
                 live.attachReplaySession(session);
 
-                clients[index] =new CloneZergPlayer(live, runtime);
+                clients[index] = new CloneZergPlayer(live, runtime);
                 players[index] = live.getLocalPlayer();
 
                 Unit hatchery = clients[index].requireUnit(ScrUnitIds.ZERG_HATCHERY);
