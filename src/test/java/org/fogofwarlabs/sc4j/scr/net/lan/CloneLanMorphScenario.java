@@ -26,27 +26,31 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Test code that runs inside the clone of SC:R Crossover and plays a LAN game of the clone with the Myriarch's morph: two Zerg players join over the
- * SC:R mod's in-memory LAN scenario (the clone's own LAN lobby and turn transport), each prepares its morphs in the same frame
- * ({@link CloneZergPlayer#prepareMorphs}) and morphs its start Hatchery into a Lair, a Hive and the Myriarch by commands, then flies the Myriarch
- * away from the Hive's place; both clients hash every frame alike, report no Sync mismatch and end with both players' Myriarchs at their flights'
- * ends.
+ * Test code that runs inside the clone of SC:R Crossover and plays a LAN game of the clone with the Myriarch's morph: two Zerg players join
+ * over the SC:R mod's in-memory LAN scenario (the clone's own LAN lobby and turn transport), each prepares its morphs in the same frame
+ * ({@link CloneZergPlayer#prepareMorphs}) and morphs its start Hatchery into a Lair, a Hive and the Myriarch by commands, then flies the
+ * Myriarch away from the Hive's place; both clients hash every frame alike, report no Sync mismatch and end with both players' Myriarchs at
+ * their flights' ends.
  */
 public final class CloneLanMorphScenario {
     private static final int PLAYERS = 2;
     private static final int HOST_CLIENT = 0;
     private static final int JOIN_CLIENT = 1;
+
     private static final int LATENCY = 2;
     private static final int TURNS_IN_TRANSIT = 3;
     private static final int FRAME_MILLISECONDS = 42;
+    private static final int MAP_TRANSFER_LIMIT_MILLISECONDS = 20_000;
+    private static final int LOBBY_SETTLE_MILLISECONDS = 1000;
+    private static final int GAME_START_LIMIT_MILLISECONDS = 20_000;
+
     private static final int VIEWPORT_WIDTH = 640;
     private static final int VIEWPORT_HEIGHT = 480;
     private static final int INSTRUCTION_LIMIT = 100_000;
     private static final int ITERATION_LIMIT = 400_000;
+
     private static final @NotNull String MAPS_FOLDER = "Maps";
-    private static final int MAP_TRANSFER_LIMIT_MILLISECONDS = 20_000;
-    private static final int LOBBY_SETTLE_MILLISECONDS = 1000;
-    private static final int GAME_START_LIMIT_MILLISECONDS = 20_000;
+
     /**
      * The frames the game runs: the three morphs at sixteen times the building speed take about 400.
      */
@@ -148,7 +152,8 @@ public final class CloneLanMorphScenario {
                 Assertions.assertNotNull(session);
 
                 live.attachReplaySession(session);
-                clients[index] = new CloneZergPlayer(live, runtime);
+
+                clients[index] =new CloneZergPlayer(live, runtime);
                 players[index] = live.getLocalPlayer();
 
                 Unit hatchery = clients[index].requireUnit(ScrUnitIds.ZERG_HATCHERY);
@@ -226,8 +231,8 @@ public final class CloneLanMorphScenario {
     }
 
     /**
-     * Gives a client's commands at a frame: the preparation of every player's morphs, then each morph of the local player once the morph before it
-     * is complete, then the walk of the completed Myriarch to a position.
+     * Gives a client's commands at a frame: the preparation of every player's morphs, then each morph of the local player once the morph
+     * before it is complete, then the walk of the completed Myriarch to a position.
      *
      * @return the index of the next morph
      */

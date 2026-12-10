@@ -26,11 +26,8 @@ import java.util.function.BiConsumer;
 import java.util.function.IntSupplier;
 
 /**
- * Tests the LAN join between SC:R Crossover and the SC:R mod on 127.0.0.1 without discovery: the LAN lobby, provider session and game socket of each
- * mod come from its built jar in its own mod class loader ({@link ModJarScenario}) and run over a loopback UDP endpoint. A LAN host of either
- * mod refuses a joiner of the other with the native version refusal, and accepts a joiner of its own mod.
- * <p>
- * The two mods' classes share only the engine's types (such as {@link LobbyState}) with the test.
+ * Checks that a LAN host of SC:R Crossover or of the SC:R mod, each loaded from its built jar ({@link ModJarScenario}) on a loopback UDP
+ * endpoint, refuses a joiner of the other mod with the version refusal and accepts a joiner of its own mod.
  */
 final class ScrCrossoverLanJoinTest {
     private static final @NotNull String SCR_ID = "scr";
@@ -42,6 +39,7 @@ final class ScrCrossoverLanJoinTest {
     private static final @NotNull String LAN_LOBBY_SETUP = LAN_LOBBY + "$Setup";
     private static final @NotNull String PLAYER_RECORD = "org.fogofwarlabs.sc4j.scr.game.session.setup.MeleeGameSetup$PlayerRecord";
     private static final @NotNull String PLAYER_SLOTS = "org.fogofwarlabs.sc4j.scr.game.session.setup.PlayerSlots";
+
     private static final @NotNull String JOIN_VERSION_FIELD = "JOIN_VERSION";
     /**
      * The join version of the crossover's overlay of {@code lan-lobby.properties}.
