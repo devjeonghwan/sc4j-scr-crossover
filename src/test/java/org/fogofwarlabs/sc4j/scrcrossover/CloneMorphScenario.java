@@ -1,6 +1,7 @@
 package org.fogofwarlabs.sc4j.scrcrossover;
 
 import org.fogofwarlabs.sc4j.scr.content.*;
+import org.fogofwarlabs.sc4j.scr.core.test.TestWorkUtils;
 import org.fogofwarlabs.sc4j.scr.data.format.chk.ChkFile;
 import org.fogofwarlabs.sc4j.scr.data.format.mpq.MpqArchive;
 import org.fogofwarlabs.sc4j.scr.data.format.terrain.TerrainTileset;
@@ -144,7 +145,7 @@ public final class CloneMorphScenario {
      * @throws IOException if the installation cannot be read or the game fails
      */
     public static void morphHive(@NotNull Path installation) throws IOException {
-        try (GameData gameData = GameData.loadFrom(installation)) {
+        try (GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute())) {
             ScrAddedUnitType type = gameData.getAddedUnitTypes().getTypes().get(1);
             ScrAddedUnitType.TrainButton button = type.getTrainButton();
 
@@ -235,7 +236,7 @@ public final class CloneMorphScenario {
      * @throws IOException if the installation cannot be read or the game fails
      */
     public static void flyAndFight(@NotNull Path installation) throws IOException {
-        try (GameData gameData = GameData.loadFrom(installation)) {
+        try (GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute())) {
             CloneZergPlayer zerg = start(gameData, installation);
             ScrUnitTypeView units = zerg.getGame().requireGameData().getUnitTypes();
             ScrWeaponTypeView weapons = zerg.getGame().requireGameData().getWeaponTypes();

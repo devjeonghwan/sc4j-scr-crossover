@@ -2,6 +2,7 @@ package org.fogofwarlabs.sc4j.scr.net.lan;
 
 import org.fogofwarlabs.sc4j.scr.content.ScrRaceIds;
 import org.fogofwarlabs.sc4j.scr.content.ScrUnitIds;
+import org.fogofwarlabs.sc4j.scr.core.test.TestWorkUtils;
 import org.fogofwarlabs.sc4j.scr.data.format.chk.ChkFile;
 import org.fogofwarlabs.sc4j.scr.data.format.terrain.TerrainTileset;
 import org.fogofwarlabs.sc4j.scr.game.frame.GameSpeed;
@@ -120,7 +121,7 @@ public final class CloneLanMorphScenario {
             return true;
         });
 
-        try (GameData data = GameData.loadFrom(installation)) {
+        try (GameData data = GameData.loadFrom(installation, TestWorkUtils.getCompute())) {
             CloneZergPlayer[] clients = new CloneZergPlayer[PLAYERS];
             int[] nextMorph = new int[PLAYERS];
             long[] commanded = {-1, -1};
