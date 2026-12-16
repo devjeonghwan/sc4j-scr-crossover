@@ -13,6 +13,7 @@ import org.fogofwarlabs.sc4j.scr.client.world.ScrGameView;
 import org.fogofwarlabs.sc4j.scr.client.world.WorldSceneExtraction;
 import org.fogofwarlabs.sc4j.scr.content.ScrAddedGraphics;
 import org.fogofwarlabs.sc4j.scr.content.ScrUnitIds;
+import org.fogofwarlabs.sc4j.scr.core.test.TestWorkUtils;
 import org.fogofwarlabs.sc4j.scr.data.format.casc.CascStorage;
 import org.fogofwarlabs.sc4j.scr.data.format.iscript.IscriptHeader;
 import org.fogofwarlabs.sc4j.scr.data.format.iscript.IscriptInstruction;
@@ -336,7 +337,8 @@ public final class CloneRenderScenario {
 
         Arrays.fill(tiles, TILE);
 
-        try (CascStorage storage = CascStorage.open(installation); GameData gameData = GameData.loadFrom(installation);
+        try (CascStorage storage = CascStorage.open(installation, TestWorkUtils.getCompute());
+             GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute());
              WorldRenderer world = new WorldRenderer(device)) {
             // A started game builds the game definition, which closes the registration of the added graphics.
             RunningGameScenario.start(gameData);
@@ -380,8 +382,9 @@ public final class CloneRenderScenario {
                     sheet.check(world, scene, 1, pixels, output, "sd");
                 }
 
-                HdSceneRenderer scene = new HdSceneRenderer(world, HdRenderAssets.load(ScrResourceProvider.borrow(storage, graphics), content,
-                                                                                       JUNGLE_TILESET, HdRenderAssets.Quality.HD));
+                HdSceneRenderer scene = new HdSceneRenderer(TestWorkUtils.getScope(), world,
+                                                            HdRenderAssets.load(ScrResourceProvider.borrow(storage, graphics), content,
+                                                                                JUNGLE_TILESET, HdRenderAssets.Quality.HD));
 
                 try {
                     world.setRenderScaleLimit(HdRenderAssets.Quality.HD.getScale());
@@ -423,7 +426,8 @@ public final class CloneRenderScenario {
 
             Arrays.fill(tiles, TILE);
 
-            try (CascStorage storage = CascStorage.open(installation); GameData gameData = GameData.loadFrom(installation);
+            try (CascStorage storage = CascStorage.open(installation, TestWorkUtils.getCompute());
+                 GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute());
                  WorldRenderer world = new WorldRenderer(window.getGraphicsDevice())) {
                 RunningGameScenario.start(gameData);
 
@@ -450,8 +454,9 @@ public final class CloneRenderScenario {
                         writeDirections(world, scene, 1, pixels, rows, output.resolve("myriarch-directions-sd.png"));
                     }
 
-                    HdSceneRenderer scene = new HdSceneRenderer(world, HdRenderAssets.load(ScrResourceProvider.borrow(storage, graphics), content,
-                                                                                           JUNGLE_TILESET, HdRenderAssets.Quality.HD2));
+                    HdSceneRenderer scene = new HdSceneRenderer(TestWorkUtils.getScope(), world,
+                                                                HdRenderAssets.load(ScrResourceProvider.borrow(storage, graphics), content,
+                                                                                    JUNGLE_TILESET, HdRenderAssets.Quality.HD2));
 
                     try {
                         world.setRenderScaleLimit(HdRenderAssets.Quality.HD2.getScale());
@@ -496,7 +501,8 @@ public final class CloneRenderScenario {
     }
 
     private static void drawWalkSheet(@NotNull GraphicsDevice device, @NotNull Path installation, @NotNull Path output, boolean hd) throws IOException {
-        try (CascStorage storage = CascStorage.open(installation); GameData gameData = GameData.loadFrom(installation);
+        try (CascStorage storage = CascStorage.open(installation, TestWorkUtils.getCompute());
+             GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute());
              WorldRenderer world = new WorldRenderer(device)) {
             CloneZergPlayer zerg = CloneMorphScenario.start(gameData, installation);
             Unit myriarch = CloneMorphScenario.morphToHive(zerg);
@@ -520,7 +526,7 @@ public final class CloneRenderScenario {
             world.loadMap(resources, content, map.getTileset(), map.getWidth(), map.getHeight(), copyTileIds(map));
 
             if (hd) {
-                HdSceneRenderer hdScene = new HdSceneRenderer(world,
+                HdSceneRenderer hdScene = new HdSceneRenderer(TestWorkUtils.getScope(), world,
                                                               HdRenderAssets.load(resources, content, map.getTileset(), HdRenderAssets.Quality.HD));
 
                 scene      = hdScene;

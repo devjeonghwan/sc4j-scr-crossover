@@ -4,6 +4,7 @@ import org.fogofwarlabs.sc4j.scr.content.ScrUnitIds;
 import org.fogofwarlabs.sc4j.scr.content.ScrWeaponIds;
 import org.fogofwarlabs.sc4j.scr.core.test.ExternalInput;
 import org.fogofwarlabs.sc4j.scr.core.test.RequiresInstallation;
+import org.fogofwarlabs.sc4j.scr.core.test.TestWorkUtils;
 import org.fogofwarlabs.sc4j.scr.data.format.dat.UnitsDat;
 import org.fogofwarlabs.sc4j.scr.data.format.dat.WeaponsDat;
 import org.fogofwarlabs.sc4j.scr.game.test.GameTestResources;
@@ -67,7 +68,7 @@ final class ScrCrossoverValueUtilsTest {
         Path installation = ExternalInput.INSTALLATION.getPath();
 
         try (ModJarScenario mod = new ModJarScenario(modId, jar)) {
-            Object gameData = ModJarScenario.require(mod.callStatic(GAME_DATA, "loadFrom", installation));
+            Object gameData = ModJarScenario.require(mod.callStatic(GAME_DATA, "loadFrom", installation, TestWorkUtils.getCompute()));
 
             try {
                 Object replay = ModJarScenario.require(mod.callStatic(REPLAY_FILE, "parse", replayData));

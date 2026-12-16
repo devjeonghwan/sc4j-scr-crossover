@@ -1,6 +1,7 @@
 package org.fogofwarlabs.sc4j.scrcrossover;
 
 import org.fogofwarlabs.sc4j.base.json.JsonReader;
+import org.fogofwarlabs.sc4j.scr.core.test.TestWorkUtils;
 import org.fogofwarlabs.sc4j.scr.data.format.image.GrpFile;
 import org.fogofwarlabs.sc4j.scr.data.resource.ScrModFiles;
 import org.fogofwarlabs.sc4j.scr.game.state.GameData;
@@ -46,7 +47,7 @@ public final class CloneArtScenario {
      * @throws Exception if the installation or the crossover's graphics cannot be read
      */
     public static void checkSdFrames(@NotNull Path installation) throws Exception {
-        try (GameData gameData = GameData.loadFrom(installation)) {
+        try (GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute())) {
             ScrModFiles files = createFiles(gameData);
 
             for (String set : ART_SETS) {
