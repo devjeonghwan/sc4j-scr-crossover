@@ -1,6 +1,7 @@
 package org.fogofwarlabs.sc4j.scrcrossover;
 
 import org.fogofwarlabs.sc4j.scr.data.resource.ScrModFiles;
+import org.fogofwarlabs.sc4j.scr.data.type.ScrUnitTypeView;
 import org.fogofwarlabs.sc4j.scr.game.extension.ScrContentExtension;
 import org.fogofwarlabs.sc4j.scr.game.state.GameData;
 import org.jetbrains.annotations.NotNull;
@@ -45,7 +46,7 @@ public final class ScrCrossoverContentExtension implements ScrContentExtension {
      * Extends a game's own tables right after the game is created over its copy of the installed tables, before a Use Map Settings map
      * writes its unit, upgrade and technology settings; such a map's own values replace the values written here. Every game passes here: a
      * live game, a replay and the game a saved game is loaded into. The values written here also hold for the data a saved game does not
-     * hold, such as the sightless mark of a unit type ({@link org.fogofwarlabs.sc4j.scr.data.type.ScrUnitTypeView#setSightless}).
+     * hold, such as the sightless mark of a unit type ({@link ScrUnitTypeView#setSightless}).
      *
      * @param game the game's own data
      */

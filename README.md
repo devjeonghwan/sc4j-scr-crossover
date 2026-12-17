@@ -17,7 +17,7 @@
 
 SC:R Crossover is a clone of the [SC:R mod](https://github.com/fogofwarlabs/sc4j-scr) as its own SC4J mod (mod id `scr-crossover`, jar `scr-crossover.jar`). It has its own LAN join version, changed Terran Marine values, and two added units: the Terran Unity-chan (trained at the Barracks) and the Zerg Myriarch (a Hive morph).
 
-It reads the game data from the player's own StarCraft: Remastered installation. It keeps its own settings, storage and logs, and plays no rooms or LAN games with the SC:R mod. It shares the StarCraft: Remastered folder setting and the launcher art of the SC:R mod, and runs without `scr.jar`.
+It reads the game data from the user's own StarCraft: Remastered installation. It keeps its own settings, storage and logs, and plays no rooms or LAN games with the SC:R mod. It shares the StarCraft: Remastered folder setting and the launcher art of the SC:R mod, and runs without `scr.jar`.
 
 ## Get the mod
 

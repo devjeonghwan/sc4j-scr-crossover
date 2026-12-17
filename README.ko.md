@@ -17,7 +17,7 @@
 
 SC:R Crossover는 [SC:R 모드](https://github.com/fogofwarlabs/sc4j-scr)를 별도 SC4J 모드로 복제한 것입니다(모드 id `scr-crossover`, jar `scr-crossover.jar`). 자체 LAN 참가 버전, 바꾼 Terran Marine 값, 추가 유닛 둘이 있습니다: Terran Unity-chan(Barracks에서 훈련)과 Zerg Myriarch(Hive 변태).
 
-게임 데이터는 플레이어 본인의 스타크래프트: 리마스터 설치본에서 읽습니다. 설정, 저장 폴더, 로그는 따로 두며, SC:R 모드와 방이나 LAN 게임을 함께하지 않습니다. 스타크래프트: 리마스터 폴더 설정과 런처 그림은 SC:R 모드와 같고, `scr.jar` 없이 실행됩니다.
+게임 데이터는 사용자 본인의 스타크래프트: 리마스터 설치본에서 읽습니다. 설정, 저장 폴더, 로그는 따로 두며, SC:R 모드와 방이나 LAN 게임을 함께하지 않습니다. 스타크래프트: 리마스터 폴더 설정과 런처 그림은 SC:R 모드와 같고, `scr.jar` 없이 실행됩니다.
 
 ## 모드 받기
 

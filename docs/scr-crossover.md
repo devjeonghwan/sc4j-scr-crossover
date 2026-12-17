@@ -8,7 +8,7 @@ A clone:
 
 - builds the SC:R mod's sources (`src/main` of `scr/scr-data` ... `scr/scr-client`) with your changes into one jar, such as `scr-crossover.jar`;
 - is a separate mod with its own mod id, settings, storage and logs, and plays no games with SC:R mod players ([3.2](#32-identity));
-- holds no StarCraft: Remastered files: the game data is read from the player's installation. Do not put installation files into your jar or repository.
+- holds no StarCraft: Remastered files: the game data is read from the user's installation. Do not put installation files into your jar or repository.
 
 You need this repository with its submodule `scr`, JDK 25, and a StarCraft: Remastered installation for playing. Commands run in PowerShell from the repository root (`./gradlew` on Linux and macOS).
 
