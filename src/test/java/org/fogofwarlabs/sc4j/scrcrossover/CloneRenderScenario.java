@@ -1,6 +1,7 @@
 package org.fogofwarlabs.sc4j.scrcrossover;
 
 import org.fogofwarlabs.sc4j.base.exception.IgnoreException;
+import org.fogofwarlabs.sc4j.base.file.LocalFolder;
 import org.fogofwarlabs.sc4j.engine.client.host.ClientHost;
 import org.fogofwarlabs.sc4j.engine.client.host.HostWindow;
 import org.fogofwarlabs.sc4j.engine.client.host.WindowSettings;
@@ -338,8 +339,8 @@ public final class CloneRenderScenario {
 
         Arrays.fill(tiles, TILE);
 
-        try (CascStorage storage = CascStorage.open(installation, TestWorkUtils.getCompute());
-             GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute());
+        try (CascStorage storage = CascStorage.open(LocalFolder.of(installation), TestWorkUtils.getCompute());
+             GameData gameData = GameData.loadFrom(LocalFolder.of(installation), TestWorkUtils.getCompute());
              WorldRenderer world = new WorldRenderer(device)) {
             // A started game builds the game definition, which closes the registration of the added graphics.
             RunningGameScenario.start(gameData);
@@ -427,8 +428,8 @@ public final class CloneRenderScenario {
 
             Arrays.fill(tiles, TILE);
 
-            try (CascStorage storage = CascStorage.open(installation, TestWorkUtils.getCompute());
-                 GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute());
+            try (CascStorage storage = CascStorage.open(LocalFolder.of(installation), TestWorkUtils.getCompute());
+                 GameData gameData = GameData.loadFrom(LocalFolder.of(installation), TestWorkUtils.getCompute());
                  WorldRenderer world = new WorldRenderer(window.getGraphicsDevice())) {
                 RunningGameScenario.start(gameData);
 
@@ -502,8 +503,8 @@ public final class CloneRenderScenario {
     }
 
     private static void drawWalkSheet(@NotNull GraphicsDevice device, @NotNull Path installation, @NotNull Path output, boolean hd) throws IOException {
-        try (CascStorage storage = CascStorage.open(installation, TestWorkUtils.getCompute());
-             GameData gameData = GameData.loadFrom(installation, TestWorkUtils.getCompute());
+        try (CascStorage storage = CascStorage.open(LocalFolder.of(installation), TestWorkUtils.getCompute());
+             GameData gameData = GameData.loadFrom(LocalFolder.of(installation), TestWorkUtils.getCompute());
              WorldRenderer world = new WorldRenderer(device)) {
             CloneZergPlayer zerg = CloneMorphScenario.start(gameData, installation);
             Unit myriarch = CloneMorphScenario.morphToHive(zerg);
