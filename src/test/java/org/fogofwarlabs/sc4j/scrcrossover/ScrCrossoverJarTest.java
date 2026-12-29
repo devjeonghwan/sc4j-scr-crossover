@@ -4,6 +4,7 @@ import org.fogofwarlabs.sc4j.base.identity.SessionIdentityMismatch;
 import org.fogofwarlabs.sc4j.engine.mod.identity.ModContentDigestUtils;
 import org.fogofwarlabs.sc4j.engine.mod.identity.ModIdentity;
 import org.fogofwarlabs.sc4j.manifest.ManifestException;
+import org.fogofwarlabs.sc4j.manifest.ModJar;
 import org.fogofwarlabs.sc4j.manifest.ModManifest;
 import org.fogofwarlabs.sc4j.manifest.ModManifestReader;
 import org.fogofwarlabs.sc4j.manifest.settings.SettingDefinition;
@@ -47,8 +48,10 @@ final class ScrCrossoverJarTest {
      * mod's identity data.
      */
     static @NotNull ModIdentity createIdentity(@NotNull Path jar) throws IOException, ManifestException {
-        return ModIdentity.create(EngineVersion.CURRENT, ModManifestReader.read(jar).getManifest(), ModContentDigestUtils.compute(jar),
-                                  List.of(ScrMod.SUPPORTED_BUILD.getBytes(StandardCharsets.UTF_8)));
+        try (ModJar opened = ModJar.open(jar)) {
+            return ModIdentity.create(EngineVersion.CURRENT, ModManifestReader.read(opened).getManifest(), ModContentDigestUtils.compute(opened),
+                                      List.of(ScrMod.SUPPORTED_BUILD.getBytes(StandardCharsets.UTF_8)));
+        }
     }
 
     /**
@@ -153,8 +156,8 @@ final class ScrCrossoverJarTest {
         Assertions.assertEquals(scr.getEngine(), crossover.getEngine());
         Assertions.assertNotNull(crossoverFolder);
         Assertions.assertNotNull(scrFolder);
-        Assertions.assertNotNull(scrFolder.getSharedName());
-        Assertions.assertEquals(scrFolder.getSharedName(), crossoverFolder.getSharedName());
+        Assertions.assertNotNull(scrFolder.findSharedName());
+        Assertions.assertEquals(scrFolder.findSharedName(), crossoverFolder.findSharedName());
         Assertions.assertNotNull(crossover.getSettings().findDefinition(ScrMod.LOCALE_SETTING));
     }
 

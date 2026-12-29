@@ -90,7 +90,7 @@ READY   scr                  scr.jar
 
 When the launcher does not find StarCraft: Remastered, both mods show `WARNING` with `value.required (gameFolder)` until the folder is set.
 
-Open the launcher (`..\sc4j\build\dev-install\launcher\bin\sc4j-launcher.bat` or `..\sc4j\gradlew.bat -p ..\sc4j runDevLauncher`), choose "SC:R Crossover", check the folder and text language, and start.
+Open the launcher (`..\sc4j\build\dev-install\launcher\bin\sc4j-launcher.bat` or `..\sc4j\gradlew.bat -p ..\sc4j runDevLauncher`), choose "SC:R Crossover", check the folder and text language, and start. The first start asks for the permission to read the folder; "Always allow" keeps the answer.
 
 ## 2. How-to
 
@@ -113,7 +113,7 @@ Goal: a repository `my-mod` that builds a clone with its own mod id.
 
 Result: `overlay.lock` and `overlay-base/` exist, and `.\gradlew.bat jar` builds `build/libs/<mod id>.jar`.
 
-Put your own classes into your own package (SC:R Crossover: `org.fogofwarlabs.sc4j.scrcrossover`). The clone keeps the SC:R package names (`org.fogofwarlabs.sc4j.scr...`); each mod runs in its own class loader.
+Put your own classes into your own package (SC:R Crossover: `org.fogofwarlabs.sc4j.scrcrossover`). The clone keeps the SC:R package names (`org.fogofwarlabs.sc4j.scr...`); each mod runs in its own class loader. Your classes may use only what is open to mods: files, sockets and permissions go through the engine ([mod author guide](https://github.com/fogofwarlabs/sc4j/blob/main/docs/mod-guide.md)).
 
 ### 2.2 Set the mod identity
 
@@ -524,6 +524,7 @@ Interface art, per quality folder `sd`, `hd2`, `hd` (sides are multiples of 4):
 | Path | Contents |
 |---|---|
 | `userdata/shared-settings.json` | the StarCraft: Remastered folder setting `gameFolder`, which both mods share (`"shared": "starcraft-remastered"`) |
+| `userdata/permissions.json` | what the user always allows, per mod: the clone asks for itself |
 | `userdata/mods/scr-crossover/settings.json` | the clone's own pre-run settings, such as the text language |
 | `userdata/mods/scr-crossover/` | the clone's storage folder |
 | `userdata/logs/scr-crossover/` | the clone's logs |

@@ -90,7 +90,7 @@ READY   scr                  scr.jar
 
 런처가 스타크래프트: 리마스터를 찾지 못하면 폴더를 설정할 때까지 두 모드 모두 `value.required (gameFolder)`와 함께 `WARNING`입니다.
 
-런처를 열고(`..\sc4j\build\dev-install\launcher\bin\sc4j-launcher.bat` 또는 `..\sc4j\gradlew.bat -p ..\sc4j runDevLauncher`) "SC:R Crossover"를 골라 폴더와 텍스트 언어를 확인하고 시작합니다.
+런처를 열고(`..\sc4j\build\dev-install\launcher\bin\sc4j-launcher.bat` 또는 `..\sc4j\gradlew.bat -p ..\sc4j runDevLauncher`) "SC:R Crossover"를 골라 폴더와 텍스트 언어를 확인하고 시작합니다. 처음 시작할 때 그 폴더를 읽을 권한을 묻고, "항상 허용"을 고르면 대답이 유지됩니다.
 
 ## 2. 사례
 
@@ -113,7 +113,7 @@ READY   scr                  scr.jar
 
 결과: `overlay.lock`과 `overlay-base/`가 생기고, `.\gradlew.bat jar`가 `build/libs/<모드 id>.jar`를 빌드합니다.
 
-자기 클래스는 자기 패키지에 둡니다(SC:R Crossover: `org.fogofwarlabs.sc4j.scrcrossover`). 복제본은 SC:R 패키지 이름(`org.fogofwarlabs.sc4j.scr...`)을 유지하며, 모드마다 자체 클래스 로더에서 실행됩니다.
+자기 클래스는 자기 패키지에 둡니다(SC:R Crossover: `org.fogofwarlabs.sc4j.scrcrossover`). 복제본은 SC:R 패키지 이름(`org.fogofwarlabs.sc4j.scr...`)을 유지하며, 모드마다 자체 클래스 로더에서 실행됩니다. 자기 클래스는 모드에 열린 것만 쓸 수 있습니다: 파일, 소켓, 권한은 엔진을 거칩니다([모드 제작 가이드](https://github.com/fogofwarlabs/sc4j/blob/main/docs/mod-guide.ko.md)).
 
 ### 2.2 모드 정체성 정하기
 
@@ -524,6 +524,7 @@ SC:R Crossover의 잠금:
 | 경로 | 내용 |
 |---|---|
 | `userdata/shared-settings.json` | 두 모드가 함께 쓰는 스타크래프트: 리마스터 폴더 설정 `gameFolder`(`"shared": "starcraft-remastered"`) |
+| `userdata/permissions.json` | 사용자가 항상 허용한 것. 모드마다 따로이며, 복제 모드는 따로 묻습니다 |
 | `userdata/mods/scr-crossover/settings.json` | 텍스트 언어 같은 복제 모드 자체의 실행 전 설정 |
 | `userdata/mods/scr-crossover/` | 복제 모드의 저장 폴더 |
 | `userdata/logs/scr-crossover/` | 복제 모드의 로그 |
