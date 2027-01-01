@@ -221,7 +221,7 @@ public final class CloneLanMorphScenario {
                 UnitAccounting accounting = client.getGame().getPlayerTable().requireUnitAccounting();
 
                 Assertions.assertEquals(FRAMES, client.getGame().getCurrentFrame());
-                Assertions.assertEquals(0, client.getLive().getSyncMismatches());
+                Assertions.assertEquals(0, client.getLive().getNetworkEvents().getDesyncCount());
 
                 for (CloneZergPlayer owner : clients) {
                     Assertions.assertEquals(1, accounting.getCompletedTypeCount(CloneMorphScenario.MYRIARCH_ID, owner.getPlayer()),

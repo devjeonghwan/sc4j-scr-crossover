@@ -43,7 +43,7 @@ final class ScrCrossoverLanJoinTest {
 
     private static final @NotNull String JOIN_VERSION_FIELD = "JOIN_VERSION";
     /**
-     * The join version of the crossover's overlay of {@code lan-lobby.properties}.
+     * The join version that the crossover's network extension gives.
      */
     private static final int CROSSOVER_JOIN_VERSION = 0xD005;
     private static final @NotNull String JOINED_STATE = "JOINED";
