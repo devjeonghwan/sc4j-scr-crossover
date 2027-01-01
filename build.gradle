@@ -76,8 +76,8 @@ def convertArt = tasks.register('convertArt', JavaExec) {
     outputs.dir(convertedArt)
     maxHeapSize = '6g'
     argumentProviders.add({
-        [artSets.absolutePath, convertedArt.get().asFile.absolutePath]
-    } as CommandLineArgumentProvider)
+                              [artSets.absolutePath, convertedArt.get().asFile.absolutePath]
+                          } as CommandLineArgumentProvider)
     doFirst {
         project.delete(convertedArt)
     }
